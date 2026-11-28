@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Superstore Analytics Report</title>
+<style>body{font-family:Arial;margin:30px;color:#222} .card{display:inline-block;padding:12px 18px;margin:6px;
+background:#eef3fb;border-radius:8px;min-width:150px} img{max-width:100%;margin:12px 0;border:1px solid #ddd}
+table{border-collapse:collapse} td,th{border:1px solid #ccc;padding:4px 8px} th{background:#f2f2f2}</style></head><body>
+<h1>Global Superstore - Analytics Report</h1>
+<p>Orders from 08 Jan 2012 to 31 Dec 2015</p>
+<h2>Key Metrics</h2><div class="card"><b>Total Sales</b><br>1,710,971.47</div><div class="card"><b>Total Profit</b><br>288,920.44</div><div class="card"><b>Overall Margin %</b><br>16.89</div><div class="card"><b>Orders</b><br>867</div><div class="card"><b>Customers</b><br>800</div><div class="card"><b>Loss Making Orders %</b><br>17.5</div><div class="card"><b>Average Shipping Days</b><br>3.02</div>
+<h2>Statistical Findings</h2><ul><li>Discount vs profit margin : correlation r = -0.78 (p = 3.28e-201). Higher discounts clearly reduce margin.</li><li>Profit by category (ANOVA) : F = 6.36, p = 0.0018. Categories differ significantly.</li><li>Average shipping days by mode : Same Day 0.0, First Class 2.1, Second Class 2.8, Standard Class 4.9</li></ul>
+<h2>Top 10 Products by Sales</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Product Name</th>
+      <th>Sales</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Motorola Smart Phone, Full Size</td>
+      <td>48542.52</td>
+    </tr>
+    <tr>
+      <td>Apple Smart Phone, Full Size</td>
+      <td>42303.44</td>
+    </tr>
+    <tr>
+      <td>Cisco Smart Phone, Full Size</td>
+      <td>41325.20</td>
+    </tr>
+    <tr>
+      <td>Nokia Smart Phone, Full Size</td>
+      <td>27661.97</td>
+    </tr>
+    <tr>
+      <td>Samsung Smart Phone, Cordless</td>
+      <td>25438.59</td>
+    </tr>
+    <tr>
+      <td>Hoover Stove, Red</td>
+      <td>23477.81</td>
+    </tr>
+    <tr>
+      <td>Motorola Smart Phone, with Caller ID</td>
+      <td>23239.44</td>
+    </tr>
+    <tr>
+      <td>Harbour Creations Executive Leather Armchair, Adjustable</td>
+      <td>22145.80</td>
+    </tr>
+    <tr>
+      <td>Cisco Smart Phone, with Caller ID</td>
+      <td>22047.89</td>
+    </tr>
+    <tr>
+      <td>Cisco Smart Phone, Cordless</td>
+      <td>21954.87</td>
+    </tr>
+  </tbody>
+</table>
+<h2>10 Most Loss-Making Products</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Product Name</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Barricks Conference Table, Rectangular</td>
+      <td>-2750.28</td>
+    </tr>
+    <tr>
+      <td>Hoover Stove, White</td>
+      <td>-2348.34</td>
+    </tr>
+    <tr>
+      <td>Breville Microwave, Silver</td>
+      <td>-1736.28</td>
+    </tr>
+    <tr>
+      <td>Ikea Library with Doors, Traditional</td>
+      <td>-1479.13</td>
+    </tr>
+    <tr>
+      <td>Barricks Computer Table, Fully Assembled</td>
+      <td>-1421.81</td>
+    </tr>
+    <tr>
+      <td>Samsung Audio Dock, with Caller ID</td>
+      <td>-1331.65</td>
+    </tr>
+    <tr>
+      <td>Barricks Round Table, Adjustable Height</td>
+      <td>-1128.44</td>
+    </tr>
+    <tr>
+      <td>HP Wireless Fax, Laser</td>
+      <td>-1037.74</td>
+    </tr>
+    <tr>
+      <td>Hon Round Table, with Bottom Storage</td>
+      <td>-1021.67</td>
+    </tr>
+    <tr>
+      <td>Lesro Wood Table, Adjustable Height</td>
+      <td>-953.44</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Charts</h2><img src="dashboard.png"><img src="correlation_heatmap.png"><img src="shipping_by_priority.png">
+</body></html>
