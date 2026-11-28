@@ -1,0 +1,74 @@
+import pandas as pd
+import numpy as np
+import joblib
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score,confusion_matrix
+
+
+######################## Step1 ###################################################
+#---------------------------------------------------------------------------------
+# Function Name : LoadData
+# Description   : Load Data from csv
+# input         : Name of csv file
+# Output        : Data Frame
+# Author        : Aditya Namdeo Parit
+# Date          : 16/08/26
+#---------------------------------------------------------------------------------
+def LoadData(filename):
+    df = pd.read_csv(filename)
+
+    print("Dataset Loaded Successfully")
+    print(df.head())
+
+    return df
+
+
+######################## Step2 ###################################################
+#---------------------------------------------------------------------------------
+# Function Name : PreprocessData
+# Description   : It performs Exploratory Data Analysis (EDA)
+# input         : Data Frame
+# Output        : Updated Data Frame
+# Author        : Aditya Namdeo Parit
+# Date          : 16/08/26
+#---------------------------------------------------------------------------------
+def PreprocessData(df):
+    df = df.drop(['Passengerid','zero','name'] , errors = "ignore")
+
+    #Handle Missing Values
+    df["Age"] = df["Age"].fillna(df["Age"].median())
+    df["Fare"] = df["Fare"].fillna(df["Fare"].median())
+    df["Embarked"] = df["Embarked"].fillna(df["Embarked"].mode()[0])
+
+    #convert categorical to numeric
+    df = pd.get_dummies(
+        df,
+        columns=["Embarked"],
+        drop_first=True,
+        dtype=int
+    )
+    print(df.head())
+
+    print("Data Preprocessing Completed")
+    return df
+
+#---------------------------------------------------------------------------------
+# Function Name : Main
+# Description   : Entry Point Function
+# input         : None
+# Output        : None
+# Author        : Aditya Namdeo Parit
+# Date          : 16/08/26
+#---------------------------------------------------------------------------------
+def main():
+    #step 1
+    df = LoadData("MarvellousTitanicDataset.csv")
+
+    #step2
+    df = PreprocessData(df)
+
+
+if __name__ == "__main__":
+    main()

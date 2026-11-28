@@ -1,0 +1,42 @@
+import math
+import numpy as np
+
+def MarvellousEucDistance(p1,p2):
+    Ans = math.sqrt(((p1['X']) - (p2['X']))**2 + ((p1['Y']) - (p2['Y']))**2)
+    return Ans
+
+def MarvellousKNNClassifier():
+    border = "-"*30
+    Data = [
+        {'Point':'A' , 'X' :1, 'Y' : 2, 'label' :'Red',},
+        {'Point':'B' , 'X' :2, 'Y' : 3, 'label' :'Red',},
+        {'Point':'C' , 'X' :3, 'Y' : 1, 'label' :'Blue',},
+        {'Point':'D' , 'X' :5, 'Y' : 6, 'label' :'Blue',},
+    ]
+
+    print(border)
+    print("Marvellous KNN Classifier")
+    print(border)
+
+    for i in Data:
+        print(i)
+
+    print(border)
+
+    new_point = {'X' : 3, 'Y' : 3}
+
+    print("Distances of all Points are : ")
+    for d in Data :
+        d['distance']=(MarvellousEucDistance(d,new_point))
+
+    for d in Data :
+        print(d['distance'],d['label'])
+
+    Result = MarvellousEucDistance(Data[0],new_point)
+    print("Distance is : ",Result)
+
+def main():
+    MarvellousKNNClassifier()
+
+if __name__ == "__main__":
+    main()
